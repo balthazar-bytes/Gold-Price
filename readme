@@ -1,0 +1,39 @@
+# Análisis del Precio del Oro (1979 - 2018)
+
+Proyecto de Análisis Exploratorio de Datos (EDA) que examina la evolución del precio del oro durante casi 40 años, utilizando Python para identificar tendencias, volatilidad y puntos clave del mercado.
+
+## 🚀 Objetivos
+
+- **Limpieza de Datos**: Conversión de formatos de fecha y gestión de series de tiempo
+- **Análisis Estadístico**: Cálculo del retorno diario para medir variabilidad porcentual
+- **Identificación de Oportunidades**: Localización de crashes históricos como puntos de entrada
+- **Visualización**: Gráficos de tendencias e histogramas de distribución de retornos
+
+## 🛠️ Tecnologías
+
+- Python 3.12+
+- **Pandas**: Manipulación de DataFrames y series de tiempo
+- **NumPy**: Operaciones matemáticas vectorizadas
+- **Matplotlib**: Visualizaciones estáticas
+
+## 📋 Metodología
+
+1. **Carga y Transformación**: Importación de `goldprice.csv` con DatetimeIndex
+2. **Cálculo de Retornos**: Métrica de rendimiento diario con `pct_change()`
+3. **Análisis Temporal**: Agregación anual con `.resample('YE').mean()`
+4. **Detección de Mínimos**: Identificación de caídas máximas con `idxmin()`
+
+## 💻 Instalación
+
+```bash
+uv venv
+uv pip install pandas numpy matplotlib ipykernel
+jupyter notebook goldprice.ipynb
+```
+
+## 📈 Hallazgos Principales
+
+- Tendencia alcista significativa a largo plazo, con picos en 2011-2012
+- Mayor caída diaria: 18 de marzo de 1980 (-11.5%)
+- Distribución de retornos aproximadamente normal, concentrada cerca de 0%
+
